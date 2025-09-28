@@ -1,5 +1,6 @@
 package com.TrendAdminPanel.exception;
 
+
 public class ApiResponse<T> {
 	private boolean status;
 	private int statusCode;

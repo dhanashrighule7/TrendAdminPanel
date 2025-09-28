@@ -13,10 +13,14 @@ public class AdportalUserService {
 	private final AdPortalUserRepository userRepository;
 
 	public AdportalUserService(AdPortalUserRepository userRepository) {
+		
 		this.userRepository = userRepository;
+		
 	}
 
 	public List<AdPortalUser> getAllUsers() {
+		
 		return userRepository.findAll();
+
 	}
 }

@@ -14,7 +14,7 @@ import jakarta.persistence.PreUpdate;
 
 @Entity
 public class AdminUser {
-
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long adminId;

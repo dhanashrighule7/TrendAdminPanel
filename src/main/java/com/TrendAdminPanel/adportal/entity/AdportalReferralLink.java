@@ -14,7 +14,7 @@ public class AdportalReferralLink {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long referralLinkId;
+	private Long adportalReferralLinkId;
 
 	private String projectName; // e.g., AdPortal, Investor
 
@@ -25,14 +25,6 @@ public class AdportalReferralLink {
 	private long createdOn;
 
 	private long editedOn;
-
-	public Long getReferralLinkId() {
-		return referralLinkId;
-	}
-
-	public void setReferralLinkId(Long referralLinkId) {
-		this.referralLinkId = referralLinkId;
-	}
 
 	public String getProjectName() {
 		return projectName;
@@ -85,10 +77,22 @@ public class AdportalReferralLink {
 		this.editedOn = System.currentTimeMillis();
 	}
 
-	public AdportalReferralLink(Long referralLinkId, String projectName, String referralUrl, long adminId,
+	public Long getAdportalReferralLinkId() {
+		return adportalReferralLinkId;
+	}
+
+	public void setAdportalReferralLinkId(Long adportalReferralLinkId) {
+		this.adportalReferralLinkId = adportalReferralLinkId;
+	}
+
+	public AdportalReferralLink() {
+		super();
+	}
+
+	public AdportalReferralLink(Long adportalReferralLinkId, String projectName, String referralUrl, long adminId,
 			long createdOn, long editedOn) {
 		super();
-		this.referralLinkId = referralLinkId;
+		this.adportalReferralLinkId = adportalReferralLinkId;
 		this.projectName = projectName;
 		this.referralUrl = referralUrl;
 		this.adminId = adminId;
@@ -96,8 +100,10 @@ public class AdportalReferralLink {
 		this.editedOn = editedOn;
 	}
 
-	public AdportalReferralLink() {
-		super();
+	@Override
+	public String toString() {
+		return "AdportalReferralLink [adportalReferralLinkId=" + adportalReferralLinkId + ", projectName=" + projectName
+				+ ", referralUrl=" + referralUrl + ", adminId=" + adminId + ", createdOn=" + createdOn + ", editedOn="
+				+ editedOn + "]";
 	}
-
 }

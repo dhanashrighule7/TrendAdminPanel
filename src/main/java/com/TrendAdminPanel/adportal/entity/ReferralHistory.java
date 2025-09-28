@@ -14,24 +14,16 @@ public class ReferralHistory {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long referralHistoryId;
+	private Long adportalReferralHistoryId;
 
 	private Long referralLinkId;
-	
+
 	private Long userId; // which user joined via this link
 	private String userName;
 	private long createdOn;
 	private long editedOn;
 	private long userRole;
 	private String notes;
-
-	public Long getReferralHistoryId() {
-		return referralHistoryId;
-	}
-
-	public void setReferralHistoryId(Long referralHistoryId) {
-		this.referralHistoryId = referralHistoryId;
-	}
 
 	public Long getReferralLinkId() {
 		return referralLinkId;
@@ -100,10 +92,14 @@ public class ReferralHistory {
 		this.editedOn = System.currentTimeMillis();
 	}
 
-	public ReferralHistory(Long referralHistoryId, Long referralLinkId, Long userId, String userName, long createdOn,
-			long editedOn, long userRole, String notes) {
+	public ReferralHistory() {
 		super();
-		this.referralHistoryId = referralHistoryId;
+	}
+
+	public ReferralHistory(Long adportalReferralHistoryId, Long referralLinkId, Long userId, String userName,
+			long createdOn, long editedOn, long userRole, String notes) {
+		super();
+		this.adportalReferralHistoryId = adportalReferralHistoryId;
 		this.referralLinkId = referralLinkId;
 		this.userId = userId;
 		this.userName = userName;
@@ -113,8 +109,11 @@ public class ReferralHistory {
 		this.notes = notes;
 	}
 
-	public ReferralHistory() {
-		super();
+	@Override
+	public String toString() {
+		return "ReferralHistory [adportalReferralHistoryId=" + adportalReferralHistoryId + ", referralLinkId="
+				+ referralLinkId + ", userId=" + userId + ", userName=" + userName + ", createdOn=" + createdOn
+				+ ", editedOn=" + editedOn + ", userRole=" + userRole + ", notes=" + notes + "]";
 	}
 
 }

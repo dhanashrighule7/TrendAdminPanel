@@ -5,6 +5,8 @@ import com.TrendAdminPanel.exception.ApiResponse;
 import com.TrendAdminPanel.adportal.entity.AdportalReferralLink;
 import com.TrendAdminPanel.adportal.repository.AdportalReferralRepository;
 import com.TrendAdminPanel.repository.ReferralRepository;
+import com.TrendAdminPanel.trendpad.entity.TrendpadReferralLink;
+import com.TrendAdminPanel.trendpad.repository.TrendpadReferralLinkRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,6 +21,7 @@ public class ReferralServiceImpl implements ReferralService {
 //	private String investorBaseUrl;
 
 	private String baseUrl = "http://adportal.com/ref/";
+	private String baseUrlAdportal = "	https://advertiser.trendads.ai/";
 
 	@Autowired
 	private ReferralRepository referralRepository;
@@ -26,37 +29,54 @@ public class ReferralServiceImpl implements ReferralService {
 	@Autowired
 	private AdportalReferralRepository adportalReferralRepository;
 
+	@Autowired
+	private TrendpadReferralLinkRepository trendpadReferralRepository;
 //	@Autowired
 //	private InvestorReferralRepository investorReferralRepository;
 
 	@Override
 	public ApiResponse<String> createReferralLink(String projectName, Long adminId) {
-		String referralUrl = baseUrl + "?project=" + projectName;
 
 		long currentTime = System.currentTimeMillis();
+		String referralUrl;
 
-		// Save in TrendAdminPanel DB
+		// Decide base URL per project
+		switch (projectName.toLowerCase()) {
+		case "adportal":
+			referralUrl = "http://adportal.com/ref?project=" + projectName;
+
+			AdportalReferralLink adportalLink = new AdportalReferralLink();
+			adportalLink.setReferralUrl(referralUrl);
+			adportalLink.setAdminId(adminId);
+			adportalLink.setProjectName(projectName);
+			adportalLink.setCreatedOn(currentTime);
+			adportalLink.setEditedOn(currentTime);
+			adportalReferralRepository.save(adportalLink);
+			break;
+
+		case "trendpad":
+			referralUrl = "http://trendpad.com/ref?project=" + projectName;
+
+			TrendpadReferralLink trendpadLink = new TrendpadReferralLink();
+			trendpadLink.setReferralUrl(referralUrl);
+			trendpadLink.setProjectName(projectName);
+			trendpadLink.setAdminId(adminId);
+			trendpadLink.setCreatedOn(currentTime);
+			trendpadLink.setEditedOn(currentTime);
+			trendpadReferralRepository.save(trendpadLink);
+			break;
+
+		default:
+			throw new IllegalArgumentException("Invalid project name");
+		}
+
+		// Save in TrendAdminPanel main DB
 		ReferralLink mainLink = new ReferralLink();
 		mainLink.setProjectName(projectName);
 		mainLink.setReferralUrl(referralUrl);
 		mainLink.setAdminId(adminId);
 		mainLink.setCreatedOn(currentTime);
 		referralRepository.save(mainLink);
-
-		// Save in project-specific DB
-		switch (projectName.toLowerCase()) {
-		case "adportal":
-			AdportalReferralLink adportalLink = new AdportalReferralLink();
-			adportalLink.setReferralUrl(referralUrl);
-			adportalLink.setAdminId(adminId);
-			adportalLink.setCreatedOn(currentTime);
-			adportalReferralRepository.save(adportalLink);
-			break;
-
-
-		default:
-			throw new IllegalArgumentException("Invalid project name");
-		}
 
 		return new ApiResponse<>(true, "Referral link generated successfully", referralUrl);
 	}
@@ -68,6 +88,7 @@ public class ReferralServiceImpl implements ReferralService {
 //
 //        switch (projectName.toLowerCase()) {
 //            case "adportal":
+
 //                AdportalReferralHistory adHistory = new AdportalReferralHistory();
 //                adHistory.setIpAddress(ipAddress);
 //                adHistory.setUserAgent(userAgent);
@@ -84,4 +105,6 @@ public class ReferralServiceImpl implements ReferralService {
 //                break;
 //        }
 //    }
+
+	
 }
